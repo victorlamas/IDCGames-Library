@@ -1,8 +1,11 @@
 {
   "file": "IDCLib2.dll",
   "architecture": "win-x64",
-  "sha256": "b217efedae3ab896740dc55bf0bec6e33cc4b76f98b16b2b6bd4c1fbb5df5cf6",
-  "bytes": 191440,
+  "sha256": "72818b14c62d8d4f7bb9d24f12529c24a59ffa9f7603a62dfd1936e5ddb65d6f",
+  "bytes": 191952,
   "source": "native/IDCLib2",
-  "reference": "Release x64 built from native/IDCLib2 with _OpenShopWithLanguage; Authenticode signed"
+  "sourceCommit": "302b6d7524c84c3127a6638040cff3317c4675ca",
+  "downloadUrl": "https://download.idcgames.com/launcher/sdk/7.1.46/IDCLib2.dll",
+  "checksumUrl": "https://download.idcgames.com/launcher/sdk/7.1.46/IDCLib2.dll.sha256",
+  "reference": "Release x64 with OpenDLCs and 64-character client keys; Authenticode signed"
 }

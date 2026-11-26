@@ -2,6 +2,7 @@
 #include "md5.h"
 #include "Notifier.h"
 #include "CGlobal.h"
+#include "ClientKey.h"
 
 // Static instance pointer
 Notifier* Notifier::_activeInstance = nullptr;
@@ -284,17 +285,14 @@ int Notifier::Start(const wchar_t* gameId, const wchar_t* secret, unsigned long 
     }
 
     size_t gameIdLen = wcslen(gameId);
-    size_t secretLen = wcslen(secret);
 
     if (gameIdLen == 0 || gameIdLen >= sizeof(_gameId)) {
         //CGlobal::Log("Start: Invalid gameId length: %zu (max: %zu)", gameIdLen, sizeof(_gameId) - 1);
         return -101;
     }
 
-    if (secretLen == 0 || secretLen >= 64) {  // _gameSecret buffer size
-        //CGlobal::Log("Start: Invalid secret length: %zu (max: 63)", secretLen);
-        return -102;
-    }
+    char gameSecret[65] = {};
+    if (!idc_compat::CopyClientKey(secret, gameSecret)) return -102;
 
     if (notifyCallback == nullptr) {
         //CGlobal::Log("Start: Invalid callback function");
@@ -331,8 +329,6 @@ int Notifier::Start(const wchar_t* gameId, const wchar_t* secret, unsigned long 
     _useQueue = useQueue;
 
     WideCharToMultiByte(CP_UTF8, 0, gameId, -1, _gameId, 64, NULL, NULL);
-    char _gameSecret[64];
-    WideCharToMultiByte(CP_UTF8, 0, secret, -1, _gameSecret, 64, NULL, NULL);
 
     char fullPipename[64];
     sprintf_s(fullPipename, 64, "WFByW8%sLEbhl9Gm4F", _gameId);
@@ -374,7 +370,10 @@ int Notifier::Start(const wchar_t* gameId, const wchar_t* secret, unsigned long 
     }
     //CGlobal::Log("[NOTIFIER] Sending initialization data...");
     char data[128];
-    sprintf_s(data, 128, "{\"gameSecret\":\"%s\", \"processID\":%d }", _gameSecret, ProcessId);
+    if (!idc_compat::BuildInitData(data, gameSecret, ProcessId)) {
+        _receiver.stop();
+        return -102;
+    }
 
     DWORD sendStartTime = GetTickCount64();
     bool ret = SendSecure(Command::InitLib, data);

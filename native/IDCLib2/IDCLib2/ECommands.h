@@ -14,11 +14,11 @@ enum Command : unsigned int {
 	PurchaseError = 0xbb485d88, //BDPRC
 	BadPurchaseCode = 0x6a6ac964, // BDCPR
 	PurchaseClosed = 0x6c1ccf80, // PRCHC
-	VideoAdResult = 0xb1de0a7d // VADRS
+	VideoAdResult = 0xb1de0a7d, // VADRS
+	OpenDLCs = 0x37e5121c,
+	DLCResult = 0x834e0e5e
 	/*
 
-	37e5121c
-	834e0e5e
 	ca01d6b2
 	fb090158
 	c6c45313

@@ -197,6 +197,26 @@ _declspec(dllexport) int __stdcall _OpenShopWithLanguage(const wchar_t* transact
 	return OpenShop(transactionId, extra, userLevel, sandbox, article, language);
 }
 
+_declspec(dllexport) int __stdcall _OpenDLCs(const wchar_t* requestId, const wchar_t* language) {
+	CGlobal* global = CGlobal::Instance();
+	if (!requestId || !*requestId || !global || !global->m_notifier || !global->m_notifier->IsRunning())
+		return -1;
+
+	for (const wchar_t* ch = requestId; *ch; ++ch) {
+		const bool alphanumeric = (*ch >= L'a' && *ch <= L'z') || (*ch >= L'A' && *ch <= L'Z')
+			|| (*ch >= L'0' && *ch <= L'9');
+		if (!(alphanumeric || *ch == L'-' || *ch == L'_' || *ch == L'.')) return -1;
+	}
+	std::string json = "{\"requestId\":";
+	if (!ShopJsonString(requestId, 128, json)) return -1;
+	if (language && *language) {
+		json += ",\"language\":";
+		if (!ShopJsonString(language, 33, json)) return -1;
+	}
+	json += '}';
+	return global->m_notifier->SendSecure(Command::OpenDLCs, json.c_str()) ? 0 : -1;
+}
+
 _declspec(dllexport) int _stdcall _ClosePurchase(const wchar_t* transactionId, const wchar_t* idcPaymentId) {
 	CGlobal* pGlobal = CGlobal::Instance();
 	if (!pGlobal->m_notifier->IsRunning())

@@ -6,3 +6,4 @@ EXPORTS
 	_ClosePurchase					@4
 	_PullMessage					@5
 	_OpenShopWithLanguage			@8
+	_OpenDLCs						@7

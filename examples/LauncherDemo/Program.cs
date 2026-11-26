@@ -6,7 +6,7 @@ Console.OutputEncoding=Encoding.UTF8;
 if(args.Contains("--check-native"))
 {
     var handle=NativeLibrary.Load(Path.Combine(AppContext.BaseDirectory,"IDCLib2.dll"));
-    try { foreach(var name in new[]{"_InitIDCLib","_PullMessage","_OpenShop","_OpenShopWithLanguage","_ClosePurchase","_EndIDCLib"}) { NativeLibrary.GetExport(handle,name); Console.WriteLine($"OK {name}"); } }
+    try { foreach(var name in new[]{"_InitIDCLib","_PullMessage","_OpenShop","_OpenShopWithLanguage","_OpenDLCs","_ClosePurchase","_EndIDCLib"}) { NativeLibrary.GetExport(handle,name); Console.WriteLine($"OK {name}"); } }
     finally { NativeLibrary.Free(handle); }
     return;
 }
