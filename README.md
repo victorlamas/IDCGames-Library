@@ -39,4 +39,10 @@ La biblioteca implementa IPC de IDC Games; no es un SDK de Steam/Epic. Esos prov
 
 Ejecutar `powershell -ExecutionPolicy Bypass -File tools/verify.ps1` y después `powershell -ExecutionPolicy Bypass -File tools/build.ps1`. Los paquetes quedan en `artifacts/`; no se publican automáticamente en NuGet.
 
-No se incluyen credenciales reales. El aviso local de login no demuestra identidad ante el servidor; los avisos de compra o vídeo tampoco son recibos verificables. La prueba completa con Launcher y servicios reales requiere la configuración de cada juego. Licencia existente: [GPL-3.0](LICENSE); confirmar con IDC Games las condiciones de distribución aplicables antes de integrar el binario en otro producto.
+No se incluyen credenciales reales. El aviso local de login no demuestra identidad ante el servidor; los avisos de compra o vídeo tampoco son recibos verificables. La prueba completa con Launcher y servicios reales requiere la configuración de cada juego.
+
+## Licencia
+
+El código, los ejemplos y las DLL de IDC Games son desarrollos propios y se publican con [licencia MIT](LICENSE). Puedes incluirlos en juegos comerciales de código cerrado y distribuirlos con tu build sin publicar tu código. Los componentes de terceros de la biblioteca nativa están en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Los SDK de Steam y Epic no se incluyen en este repositorio: cada uno se obtiene de su proveedor y se rige por sus propias condiciones.
