@@ -3,5 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/IDCGames.Integration/IDCGames.Integration.csproj" />
     <None Include="../../runtimes/win-x64/native/IDCLib2.dll" Link="IDCLib2.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
